@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import "."
+import qs.DCommon.Widgets
 
 Rectangle {
     id: root
@@ -45,7 +46,7 @@ Rectangle {
             anchors.centerIn: parent
             spacing: Theme.spacingM
 
-            DankIcon {
+            DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: "settings_ethernet"
                 size: 40
@@ -77,7 +78,7 @@ Rectangle {
             anchors.centerIn: parent
             spacing: Theme.spacingM
 
-            DankIcon {
+            DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: "sync"
                 size: 32
@@ -101,7 +102,7 @@ Rectangle {
         }
     }
 
-    DankListView {
+    DListView {
         id: listView
         anchors.fill: parent
         visible: !emptyState.visible && !loadingState.visible
@@ -137,7 +138,7 @@ Rectangle {
                 anchors.leftMargin: Theme.spacingM
                 spacing: Theme.spacingS
 
-                DankIcon {
+                DIcon {
                     name: OtherNetworkService.getTypeIcon(connType)
                     size: Theme.iconSize - 4
                     color: isActive ? Theme.primary : Theme.surfaceText
@@ -177,7 +178,7 @@ Rectangle {
                 }
             }
 
-            DankActionButton {
+            DActionButton {
                 id: actionButton
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.spacingS
@@ -193,7 +194,7 @@ Rectangle {
                 }
             }
 
-            DankRipple {
+            DRipple {
                 id: ripple
                 cornerRadius: parent.radius
             }

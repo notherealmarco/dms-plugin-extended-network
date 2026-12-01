@@ -5,6 +5,7 @@ import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
 import "."
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -69,7 +70,7 @@ PluginComponent {
         Row {
             spacing: Theme.spacingXS
 
-            DankIcon {
+            DIcon {
                 name: root.ccWidgetIcon
                 size: Theme.barIconSize(root.barThickness, -4)
                 color: root.ccWidgetIsActive ? Theme.primary : Theme.widgetIconColor
@@ -100,7 +101,7 @@ PluginComponent {
         Column {
             spacing: 1
 
-            DankIcon {
+            DIcon {
                 name: root.ccWidgetIcon
                 size: Theme.barIconSize(root.barThickness)
                 color: root.ccWidgetIsActive ? Theme.primary : Theme.widgetIconColor

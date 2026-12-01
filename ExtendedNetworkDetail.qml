@@ -6,6 +6,7 @@ import qs.Services
 import qs.Widgets
 import qs.Modals
 import "."
+import qs.DCommon.Widgets
 
 Rectangle {
     id: root
@@ -106,7 +107,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             spacing: Theme.spacingS
 
-            DankDropdown {
+            DDropdown {
                 id: wifiDeviceDropdown
                 anchors.verticalCenter: parent.verticalCenter
                 visible: selectedTabIndex === 1 && (NetworkService.wifiDevices?.length ?? 0) > 1
@@ -130,7 +131,7 @@ Rectangle {
                 }
             }
 
-            DankButtonGroup {
+            DButtonGroup {
                 id: preferenceControls
                 anchors.verticalCenter: parent.verticalCenter
                 visible: NetworkService.backend === "networkmanager" && DMSService.apiVersion > 10
@@ -149,7 +150,7 @@ Rectangle {
                 }
             }
 
-            DankActionButton {
+            DActionButton {
                 anchors.verticalCenter: parent.verticalCenter
                 iconName: "settings"
                 buttonSize: 28
@@ -178,7 +179,7 @@ Rectangle {
             anchors.centerIn: parent
             spacing: Theme.spacingM
 
-            DankIcon {
+            DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: "sync"
                 size: 32
@@ -219,7 +220,7 @@ Rectangle {
             spacing: Theme.spacingL
             width: parent.width
 
-            DankIcon {
+            DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: "wifi_off"
                 size: 48
@@ -282,7 +283,7 @@ Rectangle {
         }
     }
 
-    DankFlickable {
+    DFlickable {
         id: wiredContent
         anchors.top: headerRow.bottom
         anchors.left: parent.left
@@ -324,7 +325,7 @@ Rectangle {
                         anchors.leftMargin: Theme.spacingM
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             name: "lan"
                             size: Theme.iconSize - 4
                             color: wiredDelegate.isActive ? Theme.primary : Theme.surfaceText
@@ -346,7 +347,7 @@ Rectangle {
                         }
                     }
 
-                    DankActionButton {
+                    DActionButton {
                         id: wiredOptionsButton
                         anchors.right: parent.right
                         anchors.rightMargin: Theme.spacingS
@@ -365,7 +366,7 @@ Rectangle {
                         }
                     }
 
-                    DankRipple {
+                    DRipple {
                         id: wiredRipple
                         cornerRadius: parent.radius
                     }
@@ -493,7 +494,7 @@ Rectangle {
         anchors.topMargin: Theme.spacingM
         visible: selectedTabIndex === 1 && NetworkService.wifiEnabled && !NetworkService.wifiToggling && NetworkService.wifiInterface && (NetworkService.wifiNetworks?.length ?? 0) < 1 && NetworkService.isScanning
 
-        DankIcon {
+        DIcon {
             anchors.centerIn: parent
             name: "refresh"
             size: 48
@@ -509,7 +510,7 @@ Rectangle {
         }
     }
 
-    DankListView {
+    DListView {
         id: wifiContent
         anchors.top: headerRow.bottom
         anchors.left: parent.left
@@ -581,7 +582,7 @@ Rectangle {
                 anchors.leftMargin: Theme.spacingM
                 spacing: Theme.spacingS
 
-                DankIcon {
+                DIcon {
                     name: {
                         if (wifiDelegate.signalStrength >= 50)
                             return "wifi";
@@ -632,7 +633,7 @@ Rectangle {
                 }
             }
 
-            DankActionButton {
+            DActionButton {
                 id: optionsButton
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.spacingS
@@ -669,7 +670,7 @@ Rectangle {
                     anchors.centerIn: parent
                     spacing: 4
 
-                    DankIcon {
+                    DIcon {
                         name: "push_pin"
                         size: 16
                         color: wifiDelegate.isPinned ? Theme.primary : Theme.surfaceText
@@ -684,7 +685,7 @@ Rectangle {
                     }
                 }
 
-                DankRipple {
+                DRipple {
                     id: pinRipple
                     cornerRadius: parent.radius
                 }
@@ -716,7 +717,7 @@ Rectangle {
                 }
             }
 
-            DankRipple {
+            DRipple {
                 id: wifiRipple
                 cornerRadius: parent.radius
             }
@@ -895,6 +896,8 @@ Rectangle {
     Loader {
         id: networkWiredInfoModalLoader
         active: false
-        sourceComponent: NetworkWiredInfoModal {}
+        sourceComponent: NetworkInfoModal {
+            wired: true
+        }
     }
 }
